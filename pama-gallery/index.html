@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Favorite Person ❤️</title>
+
+<style>
+
+body{
+background: linear-gradient(135deg,#ffd6e7,#ffc2d1);
+font-family: Arial, sans-serif;
+text-align:center;
+margin:0;
+}
+
+.gallery{
+column-count:4;
+column-gap:15px;
+padding:30px;
+}
+
+.gallery img{
+max-width:100%;
+height:auto;
+border-radius:12px;
+cursor:pointer;
+}
+
+/* fullscreen viewer */
+
+#fullscreen{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,225,225,0.8);
+justify-content:center;
+align-items:center;
+}
+
+#fullscreen img{
+max-width:85vw;
+max-height:85vh;
+object-fit:contain;
+border-radius:12px;
+}
+
+    body{
+
+background: linear-gradient(135deg,#ffd6e7,#ffc2d1);
+font-family: Arial, sans-serif;
+color:#333;
+text-align:center;
+margin:0;
+}
+.gallery{
+column-count:4;
+column-gap:35px;
+padding:60px 120px;
+max-width: 1400px;
+margin:auto;
+}
+
+
+.gallery img{
+max-width:100%;
+height:auto;
+margin-bottom:30px;
+border-radius:16px;
+transition:0.3s;
+cursor:pointer;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+
+.gallery img:hover{
+transform:scale(1.05);
+box-shadow:0 20px 40px rgba(0,0,0,0.2);}
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+#photonote{
+position:absolute;
+color:#5a2a2a;
+font-size:22px;
+max-width:420px;
+text-align:center;
+font-family:Arial, sans-serif;
+padding:12px 18px;
+background:rgba(255,255,255,0.75);
+backdrop-filter:blur(6px);
+border-radius:14px;
+box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+h1{
+font-size:40px;
+letter-spacing:2px;
+}
+
+</style>
+
+</head>
+
+<body>
+     
+<h1>Padmaangmo through my eyes&#10084;&#65039;</h1>
+
+
+<div class="gallery">
+
+<img src="photo (1).jpg" data-note="Sunday phitoa inok phone kher ki &#129401;">
+<img src="photo (2).jpg" data-note="little me won't believe, that you are my girlfriend.">
+<img src="photo (3).jpg" data-note="mik srangs ty nok hy bilkul.">
+<img src="photo (4).jpg" data-note="One of my favorites .">
+<img src="photo (5).jpg" data-note="khera jiksa nok sama raga,">
+<img src="photo (6).jpg" data-note="This one got the most kisses from me.">
+<img src="photo (7).jpg" data-note="Can't get over you.">
+<img src="photo (8).jpg" data-note=" MY BBG">
+<img src="photo (9).jpg" data-note="Pyaari si lag rahe ho, so muchhhh kulu youngches.">
+<img src="photo (10).jpg" data-note="Hotness levelll Oh hooo ho.">
+<img src="photo (11).jpg" data-note="sronjann typess + mik rek rek = sonamrigzin in control">
+<img src="photo (12).jpg" data-note="na chik po nyampo manpa baki tsangma nyampo dinner aa chanok ">
+<img src="photo (13).jpg" data-note="tani gayab choskyk hy,ee nng ny">
+<img src="photo (14).jpg" data-note="Wifeyyy vibess">
+
+</div>
+
+<p>❤️</p>
+<div id="fullscreen">
+    <img id="fullimg">
+    <p id="photonote"></p>
+</div>
+
+<script>
+    
+const images = document.querySelectorAll(".gallery img");
+const fullscreen = document.getElementById("fullscreen");
+const fullimg = document.getElementById("fullimg");
+const photonote = document.getElementById("photonote");
+
+images.forEach(img => {
+  img.addEventListener("click", () => {
+
+    fullscreen.style.display = "flex";
+    fullimg.src = img.src;
+    photonote.textContent = img.dataset.note;
+
+    const positions = [
+      {top:"10%", left:"10%"},
+      {top:"10%", right:"10%"},
+      {bottom:"10%", left:"10%"},
+      {bottom:"10%", right:"10%"},
+      {top:"50%", left:"10%"},
+      {top:"50%", right:"10%"},
+      {top:"15%", left:"40%"},
+      {bottom:"15%", left:"40%"}
+    ];
+
+    const random = positions[Math.floor(Math.random() * positions.length)];
+
+    photonote.style.top = random.top || "auto";
+    photonote.style.bottom = random.bottom || "auto";
+    photonote.style.left = random.left || "auto";
+    photonote.style.right = random.right || "auto";
+
+  });
+});
+
+fullscreen.addEventListener("click", () => {
+  fullscreen.style.display = "none";
+});
+</script>
+</body>
+</html>
